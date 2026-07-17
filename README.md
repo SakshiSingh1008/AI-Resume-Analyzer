@@ -377,17 +377,29 @@ Health check — confirms the backend is running.
 
 ---
 
+### AI Resume Tailoring
+
+![Resume Tailoring](./screenshots/resumetailor.png)
+
+---
+
 ### AI Cover Letter Generator
 
 ![Cover Letter](./screenshots/coverletter.png)
 
 ---
-### Resume Tailor 
-![Resume Tailor](./screenshots/resumetailor.png)
+
+### Interview Question Generator
+
+![Interview Questions](./screenshots/interview.png)
+
+---
 
 ### Download AI Report
 
 ![PDF Report](./screenshots/download.png)
+
+
 ## 🚀 Deployment
 
 | Layer | Suggested platforms |
