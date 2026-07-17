@@ -35,6 +35,7 @@ No external AI API keys. No per-request costs. Everything runs on your machine.
 | 🗺️ **Learning Roadmap** | Generates a personalized, prioritized plan to close the candidate's skill gaps |
 | 🎤 **Interview Question Generator** | Produces technical interview questions tailored to the resume, JD, and required stack |
 | ✉️ **Cover Letter Generator** | Drafts a personalized cover letter based on the candidate's skills and the target role |
+| ✨ **AI Resume Tailoring** | Rewrites and optimizes the resume according to a specific job description by improving bullet points, highlighting relevant skills, and making it more ATS-friendly |
 | 📄 **Downloadable PDF Report** | Exports match %, verdict, skills, feedback, roadmap, and interview questions as one PDF |
 
 ### Example: Skill Gap Checker
@@ -160,11 +161,7 @@ cd server
 npm install
 ```
 
-Create a `.env` file inside `server/`:
 
-```env
-PORT=5000
-```
 
 Start the backend:
 
@@ -207,13 +204,17 @@ Open `http://localhost:5173`, upload a resume, paste a job description, and clic
           │
  6. Compare skill sets → compute match %
           │
- 7. AI generates:
+  7. AI generates:
       • Hiring verdict + recruiter reasons
       • Personalized learning roadmap
       • Tailored interview questions
       • Custom cover letter
+      • JD-specific resume improvements
+      • ATS-friendly resume suggestions
           │
- 8. Export everything as a PDF report
+ 8. Generate an optimized resume version tailored for the job
+          │
+ 9. Export everything as a PDF report
 ```
 
 ---
@@ -225,6 +226,7 @@ The app runs **Llama 3.2 through Ollama** for every analysis step:
 - **Resume analysis** — extracts technical skills, technologies, projects, and experience
 - **Job description analysis** — extracts required skills, technologies, and role expectations
 - **Candidate evaluation** — compares resume against JD, scores the match, and generates a verdict with improvement suggestions
+- **Resume tailoring** — analyzes the target job description and suggests optimized resume content by improving professional summaries, project descriptions, and skill alignment while keeping the candidate's actual experience unchanged
 
 ### Prompt engineering principles
 
@@ -246,7 +248,19 @@ The prompts are written to:
     "Strong frontend experience",
     "Good React knowledge",
     "Needs cloud deployment experience"
-  ]
+  ],
+  "resumeTailoring": {
+    "summary": "Frontend developer experienced in building scalable React applications...",
+    "improvedBullets": [
+      "Developed responsive React applications using TypeScript and reusable components",
+      "Integrated REST APIs and optimized frontend performance"
+    ],
+    "keywordsToAdd": [
+      "Docker",
+      "AWS",
+      "CI/CD"
+    ]
+  }
 }
 ```
 
@@ -297,7 +311,23 @@ Generates a personalized cover letter.
 ```json
 { "coverLetter": "..." }
 ```
+### `POST /api/tailor-resume`
 
+Generates a JD-specific optimized resume version.
+
+**Request**
+
+```json
+{
+  "resumeContent": "",
+  "jobDescription": ""
+}
+{
+  "optimizedSummary": "",
+  "improvedExperience": [],
+  "recommendedSkills": [],
+  "atsKeywords": []
+}
 ### `GET /`
 
 Health check — confirms the backend is running.
@@ -320,7 +350,7 @@ Health check — confirms the backend is running.
 
 ## 🔮 Future Improvements
 
-- [ ] AI-powered resume tailoring for a specific JD
+
 - [ ] ATS compatibility score
 - [ ] Built-in resume builder
 - [ ] User authentication & saved history
@@ -329,6 +359,7 @@ Health check — confirms the backend is running.
 - [ ] Voice-based mock interviews
 - [ ] Job application tracker
 - [ ] Optional cloud AI model integration
+
 
 ---
 
@@ -351,6 +382,8 @@ Health check — confirms the backend is running.
 ![Cover Letter](./screenshots/coverletter.png)
 
 ---
+### Resume Tailor 
+![Resume Tailor](./screenshots/resumetailor.png)
 
 ### Download AI Report
 

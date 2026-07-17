@@ -3,7 +3,7 @@ import { useState } from "react";
 import ResumeUpload from "../components/ResumeUpload";
 import JobDescription from "../components/JobDescription";
 import AnalyzeButton from "../components/AnalyzeButton";
-
+import { Link } from "react-router-dom";
 import SkillGapCard from "../components/SkillGapCard";
 import VerdictCard from "../components/VerdictCard";
 import ScoreCard from "../components/ScoreCard";
@@ -232,33 +232,51 @@ function Home() {
           </div>
         </div>
 
-        {analysis && (
-          <div
+        <div className="flex items-center gap-4">
+          <Link
+            to="/resume-tailor"
             className="
-              sl-animate-pop
-              text-sm
-              text-slate-500
-              flex
-              items-center
-              "
+      px-4
+      py-2
+      rounded-lg
+      bg-indigo-600
+      text-white
+      font-semibold
+      hover:bg-indigo-700
+      transition
+    "
           >
-            Match
-            <span
+            ✨ Resume Tailor
+          </Link>
+
+          {analysis && (
+            <div
               className="
-                sl-animate-pulse-ring
-                ml-2
-                px-3
-                py-1
-                rounded-full
-                bg-indigo-50
-                text-indigo-600
-                font-bold
-                "
+      sl-animate-pop
+      text-sm
+      text-slate-500
+      flex
+      items-center
+    "
             >
-              {analysis.matchPercentage}%
-            </span>
-          </div>
-        )}
+              Match
+              <span
+                className="
+        sl-animate-pulse-ring
+        ml-2
+        px-3
+        py-1
+        rounded-full
+        bg-indigo-50
+        text-indigo-600
+        font-bold
+      "
+              >
+                {analysis.matchPercentage}%
+              </span>
+            </div>
+          )}
+        </div>
       </header>
 
       {/* MAIN BODY */}
